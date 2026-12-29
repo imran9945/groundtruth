@@ -1,0 +1,13 @@
+.venv
+__pycache__
+*.egg-info
+.coverage
+.mypy_cache
+.pytest_cache
+.ruff_cache
+.hypothesis
+dist
+runs
+.env*
+site
+!.env.example
