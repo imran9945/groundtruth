@@ -177,5 +177,6 @@ a{color:inherit;text-underline-offset:3px}a:focus-visible{outline:3px solid var(
 section>p{margin:0;color:var(--soft)}dl{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:4px 12px;margin:16px 0}
 dt{color:var(--soft)}dd{margin:0;max-width:64ch;overflow-wrap:anywhere}.finding{font-weight:700}
 mark{background:var(--tint);color:var(--said);font-weight:700;padding:0 3px}
-@media(max-width:560px){dl{grid-template-columns:1fr}dt{margin-top:6px}}
+@media(max-width:560px){dl{grid-template-columns:1fr}dt{margin-top:6px}
+th,td{padding-right:12px}thead th,td:last-child{white-space:normal}.strip{min-width:0}.strip i{width:8px;height:16px}.strip .bad{height:10px;margin-top:6px}}
 """
