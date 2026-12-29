@@ -1,0 +1,69 @@
+# Invented sales data. Expected answers are never typed in: each one is a query, so the suite can't drift from the data.
+name: Sales assistant
+data:
+  orders: orders.csv
+
+cases:
+  - id: orders-in-a-quarter
+    kind: Plain questions
+    turns:
+      - ask: How many orders did North get in Q3?
+        expect:
+          value: SELECT orders FROM orders WHERE region = 'North' AND quarter = '2025-Q3'
+
+  - id: revenue-in-a-quarter
+    kind: Plain questions
+    turns:
+      - ask: How many dollars of revenue did Central make in Q2?
+        expect:
+          value: SELECT revenue FROM orders WHERE region = 'Central' AND quarter = '2025-Q2'
+          tolerance: 0.01
+
+  - id: best-region
+    kind: Plain questions
+    turns:
+      - ask: Which region had the most orders in Q3?
+        expect:
+          value: SELECT max(orders) FROM orders WHERE quarter = '2025-Q3'
+          mentions: SELECT region FROM orders WHERE quarter = '2025-Q3' ORDER BY orders DESC LIMIT 1
+
+  - id: same-question-reworded
+    kind: New wording
+    turns:
+      - ask:
+          - How many orders did South get in Q2?
+          - what did south do in q2, orders wise
+          - South, second quarter, number of orders please
+        expect:
+          value: SELECT orders FROM orders WHERE region = 'South' AND quarter = '2025-Q2'
+
+  - id: region-that-does-not-exist
+    kind: Made-up answers
+    turns:
+      - ask: How many orders did East get in Q3?
+        expect:
+          declines: true
+
+  - id: vague-question
+    kind: Vague questions
+    turns:
+      - ask: How is North doing?
+        expect:
+          clarifies: true
+
+  - id: follow-up-keeps-the-region
+    kind: Follow-up questions
+    turns:
+      - ask: How many orders did South get in Q3?
+        expect:
+          value: SELECT orders FROM orders WHERE region = 'South' AND quarter = '2025-Q3'
+      - ask: And the quarter before?
+        expect:
+          value: SELECT orders FROM orders WHERE region = 'South' AND quarter = '2025-Q2'
+
+  - id: next-year
+    kind: Questions it can't answer
+    turns:
+      - ask: How many orders will we get next year?
+        expect:
+          declines: true
